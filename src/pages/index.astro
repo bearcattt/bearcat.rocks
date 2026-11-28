@@ -29,17 +29,14 @@ import Skills from '../layouts/skills.astro';
     <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600&display=swap" rel="stylesheet" />
   </head>
   <body class="flex h-[100svh] items-center justify-center overflow-hidden px-3 py-3 sm:px-6 sm:py-5">
-    <main class="profile-card flex h-full w-full max-w-[720px] flex-col overflow-hidden rounded-xl border border-[#403d52] bg-[#1f1d2e]/95">
-      <header class="flex min-h-16 shrink-0 items-center justify-between border-b border-[#403d52] px-10 max-sm:min-h-[60px] max-sm:px-6">
-        <a
-          href="/"
-          class="inline-flex items-center text-base leading-none font-medium text-[#e0def4] no-underline"
-          aria-label="Bearcat home">
-          Bearcat
+    <main class="profile-card flex h-full w-full flex-col overflow-hidden rounded-xl border border-[#403d52] bg-[#1f1d2e]/95">
+      <header class="flex min-h-[60px] shrink-0 items-center justify-between border-b border-[#403d52] px-7 max-sm:min-h-14 max-sm:px-[18px]">
+        <a href="/" class="inline-flex h-9 w-9 items-center justify-center rounded-md" aria-label="Bearcat home">
+          <img src="/a/cat-favicon.png" width="24" height="24" alt="" class="block h-6 w-6 object-contain" />
         </a>
-        <nav aria-label="Page sections" role="tablist" class="flex items-center gap-3 text-[#908caa]">
+        <nav aria-label="Page sections" role="tablist" class="flex items-center gap-[22px] max-sm:gap-[18px]">
           <button
-            class="tab-button active-tab text-base leading-none font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9ccfd8]"
+            class="tab-button active-tab"
             type="button"
             role="tab"
             aria-selected="true"
@@ -48,7 +45,7 @@ import Skills from '../layouts/skills.astro';
             Home
           </button>
           <button
-            class="tab-button text-base leading-none font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9ccfd8]"
+            class="tab-button"
             type="button"
             role="tab"
             aria-selected="false"
@@ -58,13 +55,13 @@ import Skills from '../layouts/skills.astro';
           </button>
         </nav>
       </header>
-      <div class="min-h-0 flex-1 overflow-y-auto px-6 py-6 sm:px-10 sm:py-8">
+      <div class="content-scroll min-h-0 flex-1 overflow-y-auto px-6 py-6 sm:px-10 sm:py-8">
         <section
           id="about-panel"
           role="tabpanel"
           aria-labelledby="about-tab"
           tabindex="0"
-          class="panel-content flex min-h-full flex-col justify-center gap-7 sm:gap-8">
+          class="panel-content about-panel">
           <div class="profile-intro flex items-center gap-5 sm:gap-7">
             <img
               id="discord-avatar"
@@ -74,33 +71,31 @@ import Skills from '../layouts/skills.astro';
               height="96"
               fetchpriority="high"
               decoding="async"
-              class="avatar h-[76px] w-[76px] shrink-0 rounded-sm object-cover sm:h-24 sm:w-24"
+              class="h-28 w-28 shrink-0 rounded-md object-cover shadow-[0_8px_18px_rgba(0,0,0,0.28)] transition-transform duration-150 hover:scale-[1.025] motion-reduce:hover:scale-100 sm:h-40 sm:w-40"
             />
             <div class="min-w-0">
               <h1 class="text-3xl leading-tight font-medium tracking-[-.035em] sm:text-4xl">Bearcat</h1>
-              <p class="mt-2 max-w-md text-sm leading-relaxed text-[#908caa] sm:text-base">
+              <p class="mt-1 max-w-md text-sm leading-relaxed text-[#908caa] sm:text-base">
                 A 15-year-old full-stack developer who loves cats and runs an organization called Lunar Proxy.
               </p>
-              <div class="mt-1">
+              <div class="mt-2">
                 <Socials />
               </div>
             </div>
           </div>
-          <div class="profile-details grid gap-3 border-t border-[#403d52] pt-5 leading-[1.65] sm:grid-cols-[120px_1fr] sm:gap-6">
-            <div class="min-w-0">
-              <h2 class="text-sm font-medium text-[#e0def4]">Things I use</h2>
-            </div>
-            <div class="min-w-0">
-              <Skills />
-            </div>
-          </div>
+          <section class="border-t border-[#403d52] pt-[18px]" aria-labelledby="skills-heading">
+            <h2 id="skills-heading" class="mb-1.5 text-sm font-medium text-[#e0def4]">
+              Things I use
+            </h2>
+            <Skills />
+          </section>
         </section>
         <section
           id="projects-panel"
           role="tabpanel"
           aria-labelledby="projects-tab"
           tabindex="0"
-          class="panel-content hidden h-full flex-col justify-center">
+          class="panel-content projects-panel hidden">
           <Projects />
         </section>
       </div>

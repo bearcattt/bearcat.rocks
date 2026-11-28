@@ -28,9 +28,7 @@ function readCachedAvatar(): string | null {
 function cacheAvatar(url: string): void {
   try {
     localStorage.setItem(AVATAR_CACHE_KEY, url);
-  } catch {
-    // The avatar can still load when browser storage is unavailable.
-  }
+  } catch {}
 }
 
 async function refreshAvatar(): Promise<void> {
@@ -49,9 +47,7 @@ async function refreshAvatar(): Promise<void> {
 
     if (avatar.src !== url) avatar.src = url;
     cacheAvatar(url);
-  } catch {
-    // Keep showing the cached avatar when the presence service is unavailable.
-  }
+  } catch {}
 }
 
 function setupTabs(): void {

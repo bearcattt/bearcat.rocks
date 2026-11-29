@@ -3,12 +3,13 @@ import { ExternalLink, Github } from 'lucide-astro';
 const { name, description, href, github } = Astro.props;
 ---
 
-<div class="px-0.5 py-[18px]">
+<div class="project-row px-0.5 py-[18px]">
   <div class="project-link min-w-0">
     <h3 class="mb-1 flex flex-wrap items-center gap-x-1.5 text-base leading-[1.35] font-medium">
       <a href={href} target="_blank" rel="noreferrer" class="no-underline hover:text-[#eb6f92]">
         {name}
       </a>
+      <ExternalLink aria-hidden="true" class="h-3.5 w-3.5 text-[#908caa]" />
       {github && (
         <a
           href={github}
@@ -19,7 +20,6 @@ const { name, description, href, github } = Astro.props;
           <Github aria-hidden="true" class="h-4 w-4" />
         </a>
       )}
-      <ExternalLink aria-hidden="true" class="h-3.5 w-3.5 text-[#908caa]" />
     </h3>
     <p class="max-w-lg text-sm leading-[1.55] text-[#908caa]">{description}</p>
   </div>
